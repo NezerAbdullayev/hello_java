@@ -12,7 +12,6 @@ public class MyNewClass {
         person.setAge(12);
         String name = person.getName();
         System.out.println(name);
-
     }
 
 
