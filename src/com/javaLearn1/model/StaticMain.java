@@ -8,5 +8,6 @@ public class StaticMain {
         System.out.println(user + " userId");
 
 
+        StaticMethodTest.staticMethodTest();
     }
 }

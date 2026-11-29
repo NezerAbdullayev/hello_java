@@ -5,6 +5,7 @@ public class StaticVeriable {
     private String name;
     public String email;
     public static String userId = "nezer_1231";
+    private static String userName = "nezer_1231";
 
     //    methods
     public String name() {
