@@ -9,5 +9,15 @@ public class StaticMain {
 
 
         StaticMethodTest.staticMethodTest();
+
+        StaticOOP staticOOP = new StaticOOP();
+        staticOOP.name = "Nazar";
+        StaticOOP.email = "@nazaer";
+        System.out.println(staticOOP.name);
+        System.out.println(StaticOOP.email);
+
+        StaticOOP staticOOP2 = new StaticOOP();
+        System.out.println(staticOOP2.name);
+        System.out.println(staticOOP2.email);
     }
 }
