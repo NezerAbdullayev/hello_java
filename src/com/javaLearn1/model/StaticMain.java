@@ -25,7 +25,12 @@ public class StaticMain {
 //        dogeT.setAge(2);
 //        System.out.println(dogeT.getAge() + " new");
 //        System.out.println(dogeT.getSort());
-        ProtectedClass protectedClass = new ProtectedClass();
-        protectedClass.protectedMethod();
+//        ProtectedClass protectedClass = new ProtectedClass();
+//        protectedClass.protectedMethod();
+
+        //constractor chain
+//        A>B>C   evvelce koke gedecekdir C Constractoru calisacaq daha sonra B daha sonra c olacadir
+//         C => Super clas adlanir burada
+        A constractorA = new A();
     }
 }
