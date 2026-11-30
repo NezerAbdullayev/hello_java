@@ -21,9 +21,11 @@ public class StaticMain {
 //        System.out.println(staticOOP2.email);
 
 //        extends
-        DogeT dogeT = new DogeT();
-        dogeT.setAge(2);
-        System.out.println(dogeT.getAge() + " new");
-        System.out.println(dogeT.getSort());
+//        DogeT dogeT = new DogeT();
+//        dogeT.setAge(2);
+//        System.out.println(dogeT.getAge() + " new");
+//        System.out.println(dogeT.getSort());
+        ProtectedClass protectedClass = new ProtectedClass();
+        protectedClass.protectedMethod();
     }
 }

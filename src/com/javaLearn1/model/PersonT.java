@@ -3,6 +3,7 @@ package com.javaLearn1.model;
 public class PersonT {
     public int age;
     public String sort;
+    protected String name;
 
     public int getAge() {
         return age;
