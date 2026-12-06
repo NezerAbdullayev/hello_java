@@ -31,6 +31,8 @@ public class StaticMain {
         //constractor chain
 //        A>B>C   evvelce koke gedecekdir C Constractoru calisacaq daha sonra B daha sonra c olacadir
 //         C => Super clas adlanir burada
-        A constractorA = new A();
+        A constractorA = new A(5, 10);
+        constractorA.AMethod();
+        constractorA.bMethod();
     }
 }
