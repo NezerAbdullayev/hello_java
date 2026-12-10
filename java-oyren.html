@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Yol Xəritəsi</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#ffffff; --text:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc;
+    --accent:#c2410c; --accent-soft:#fff1e8; --code-bg:#1e1e24; --code-text:#e8e6e3;
+    --ok:#15803d; --ok-soft:#e9f7ee; --tip:#1d4ed8; --tip-soft:#eaf0ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141416; --card:#1c1c1f; --text:#ececec; --muted:#9a9aa0; --line:#2c2c30;
+      --accent:#fb923c; --accent-soft:#2a1d14; --code-bg:#0e0e11; --code-text:#e8e6e3;
+      --ok:#4ade80; --ok-soft:#14261b; --tip:#93b4ff; --tip-soft:#161e33;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:16px}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .stats{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  .stats button{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 8px;cursor:pointer}
+  details.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  details.stage>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center}
+  details.stage>summary::-webkit-details-marker{display:none}
+  details.stage>summary::after{content:"▸";margin-left:auto;color:var(--muted);transition:transform .2s}
+  details.stage[open]>summary::after{transform:rotate(90deg)}
+  .num{flex:none;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-weight:700;font-size:14px}
+  .ttl{font-weight:650;font-size:16px}
+  .ttl small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;flex:none}
+  .stage.done{border-color:var(--ok);background:var(--ok-soft)}
+  .stage.done .ttl{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+  .stage.done .num{background:var(--ok);color:#fff}
+  .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--accent)}
+  p{margin:6px 0}
+  ul{padding-left:20px;margin:6px 0}
+  code{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+  pre{background:var(--code-bg);color:var(--code-text);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}
+  pre code{background:none;padding:0;color:inherit}
+  .tip{background:var(--tip-soft);border-left:3px solid var(--tip);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:14px}
+  .task{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+  .task.done span{text-decoration:line-through;color:var(--muted)}
+  .tasks{background:var(--bg);border-radius:8px;padding:6px 12px;margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+  th{background:var(--accent-soft)}
+  .phase{margin:26px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  /* ===== Sadə görünüş ===== */
+  :root{--bg:#ffffff;--text:#222;--muted:#888;--line:#e6e6e6;--code-bg:#f4f4f4;--code-text:#222}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#181818;--text:#ddd;--muted:#888;--line:#333;--code-bg:#242424;--code-text:#ddd}}
+  body{font:16px/1.65 Georgia,"Times New Roman",serif}
+  .wrap{max-width:720px}
+  h1{font-size:24px;font-weight:600}
+  .bar{height:4px;background:var(--line)}
+  .bar>div{background:var(--text)}
+  details.stage,.stage.done{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+  details.stage>summary{padding:14px 0}
+  .num{width:auto;height:auto;background:none!important;color:var(--muted)!important;font-weight:400;font-size:16px}
+  .num::after{content:"."}
+  .ttl{font-weight:600}
+  .body{border-top:none;padding:0 0 16px}
+  h3{color:var(--text);font-size:16px}
+  code{background:var(--code-bg);font-size:13px}
+  pre{border:1px solid var(--line);border-radius:4px}
+  .tip{background:none;border-left:2px solid var(--line);border-radius:0;color:var(--muted)}
+  .tasks{background:none;padding:0}
+  .tasks::before{content:"Tapşırıqlar:";display:block;font-weight:600;margin-top:8px}
+  th{background:none}
+  input[type=checkbox]{accent-color:var(--text)}
+  .stage.done .num{color:var(--muted)!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>☕ Java — 0-dan peşəkarlığa</h1>
+  <p class="sub">Hər mərhələni bitirəndə checkbox-u işarələ. Gedişatın brauzerdə yadda saxlanılır.</p>
+  <div class="bar"><div id="bar"></div></div>
+  <div class="stats"><span id="stat">0 / 0 mərhələ</span><span id="stat2"></span><button id="reset">Sıfırla</button></div>
+</header>
+
+<div class="phase">Hissə 1 · Başlanğıc</div>
+
+<!-- 0 -->
+<details class="stage" data-id="s0" open>
+<summary><input type="checkbox" class="stage-cb"><div class="num">0</div><div class="ttl">Hazırlıq: Java nədir və mühitin qurulması<small>JDK, IDE, ilk proqram</small></div></summary>
+<div class="body">
+<h3>Java nədir?</h3>
+<p>Java — 1995-ci ildə Sun Microsystems (indi Oracle) tərəfindən yaradılmış, <b>obyekt yönümlü</b>, <b>güclü tipli</b> proqramlaşdırma dilidir. Əsas şüarı: <i>“Write once, run anywhere”</i> — bir dəfə yaz, hər yerdə işlət.</p>
+<ul>
+  <li><b>İstifadə sahələri:</b> backend (bank sistemləri, e-ticarət), Android tətbiqləri, böyük korporativ sistemlər, Big Data (Hadoop, Kafka, Spark).</li>
+  <li><b>Necə işləyir:</b> sən <code>.java</code> faylı yazırsan → <code>javac</code> kompilyatoru onu <b>bytecode</b>-a (<code>.class</code>) çevirir → <b>JVM</b> (Java Virtual Machine) həmin bytecode-u istənilən əməliyyat sistemində icra edir.</li>
+</ul>
+<h3>JDK, JRE, JVM fərqi</h3>
+<table>
+<tr><th>Ad</th><th>Nədir</th></tr>
+<tr><td>JVM</td><td>Bytecode-u icra edən virtual maşın</td></tr>
+<tr><td>JRE</td><td>JVM + standart kitabxanalar (proqramı <i>işlətmək</i> üçün)</td></tr>
+<tr><td>JDK</td><td>JRE + kompilyator və alətlər (proqram <i>yazmaq</i> üçün) — sənə bu lazımdır</td></tr>
+</table>
+<h3>Quraşdırma</h3>
+<ul>
+  <li><b>JDK 21</b> (LTS versiya) yüklə: Eclipse Temurin (adoptium.net) və ya Oracle JDK.</li>
+  <li>Terminalda yoxla: <code>java -version</code> və <code>javac -version</code></li>
+  <li><b>IDE:</b> IntelliJ IDEA Community Edition (pulsuz, ən populyar). Alternativ: VS Code + “Extension Pack for Java”.</li>
+</ul>
+<h3>İlk proqram — Hello World</h3>
+<pre><code>// Fayl adı: Main.java  (sinif adı ilə eyni olmalıdır!)
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Salam, Dünya!");
+    }
+}</code></pre>
+<p>Terminaldan işlətmək:</p>
+<pre><code>javac Main.java     // Main.class yaranır
+java Main           // Salam, Dünya!</code></pre>
+<h3>Sətir-sətir izah</h3>
+<ul>
+  <li><code>public class Main</code> — Java-da hər kod bir <b>sinif</b> (class) daxilində olur.</li>
+  <li><code>public static void main(String[] args)</code> — proqramın <b>giriş nöqtəsi</b>. JVM işə buradan başlayır.</li>
+  <li><code>System.out.println(...)</code> — ekrana yazıb yeni sətrə keçir. <code>print</code> yeni sətrə keçmir.</li>
+  <li>Hər əmr <code>;</code> ilə bitir. Bloklar <code>{ }</code> ilə açılıb bağlanır.</li>
+  <li>Şərhlər: <code>// tək sətir</code>, <code>/* çox sətir */</code>, <code>/** JavaDoc */</code></li>
+</ul>
+<div class="tip">💡 Java <b>böyük-kiçik hərfə həssasdır</b>: <code>Main</code> və <code>main</code> fərqli şeylərdir.</div>
+<div class="tasks">
+  <label class="task" data-id="s0t1"><input type="checkbox"><span>JDK 21 quraşdır və <code>java -version</code> yoxla</span></label>
+  <label class="task" data-id="s0t2"><input type="checkbox"><span>IntelliJ IDEA quraşdır, yeni layihə yarat</span></label>
+  <label class="task" data-id="s0t3"><input type="checkbox"><span>Adını və yaşını 3 ayrı sətirdə çap edən proqram yaz</span></label>
+  <label class="task" data-id="s0t4"><input type="checkbox"><span>Bir dəfə də IDE-siz, terminaldan <code>javac</code>/<code>java</code> ilə işlət</span></label>
+</div>
+</div>
+</details>
+
+<!-- 1 -->
+<details class="stage" data-id="s1">
+<summary><input type="checkbox" class="stage-cb"><div class="num">1</div><div class="ttl">Dəyişənlər və məlumat tipləri<small>primitivlər, String, operatorlar, input</small></div></summary>
+<div class="body">
+<h3>Dəyişən nədir?</h3>
+<p>Dəyişən — yaddaşda adı olan bir “qutu”dur. Java-da hər dəyişənin <b>tipi</b> var və o dəyişmir.</p>
+<pre><code>int yas = 25;
+double maas = 1500.75;
+String ad = "Nazar";
+boolean telebedir = true;
+char herf = 'A';</code></pre>
+<h3>8 primitiv tip</h3>
+<table>
+<tr><th>Tip</th><th>Ölçü</th><th>Nümunə</th><th>Qeyd</th></tr>
+<tr><td>byte</td><td>1 bayt</td><td>-128..127</td><td>nadir istifadə</td></tr>
+<tr><td>short</td><td>2 bayt</td><td>-32768..32767</td><td>nadir</td></tr>
+<tr><td><b>int</b></td><td>4 bayt</td><td>~±2.1 milyard</td><td>tam ədədlər üçün standart</td></tr>
+<tr><td>long</td><td>8 bayt</td><td><code>10_000_000_000L</code></td><td>sonunda L</td></tr>
+<tr><td>float</td><td>4 bayt</td><td><code>3.14f</code></td><td>sonunda f</td></tr>
+<tr><td><b>double</b></td><td>8 bayt</td><td><code>3.14</code></td><td>kəsr üçün standart</td></tr>
+<tr><td>char</td><td>2 bayt</td><td><code>'Ə'</code></td><td>tək simvol, tək dırnaq</td></tr>
+<tr><td><b>boolean</b></td><td>—</td><td><code>true/false</code></td><td></td></tr>
+</table>
+<p><code>String</code> primitiv <b>deyil</b> — o, sinifdir (obyekt). Qoşa dırnaqla yazılır.</p>
+<h3>Adlandırma qaydaları</h3>
+<ul>
+  <li>Dəyişən/metod: <code>camelCase</code> → <code>istifadeciAdi</code></li>
+  <li>Sinif: <code>PascalCase</code> → <code>BankHesabi</code></li>
+  <li>Sabit: <code>UPPER_SNAKE</code> → <code>final double PI = 3.14;</code></li>
+  <li>Rəqəmlə başlaya bilməz, boşluq ola bilməz.</li>
+</ul>
+<h3>Operatorlar</h3>
+<pre><code>int a = 17, b = 5;
+a + b   // 22
+a - b   // 12
+a * b   // 85
+a / b   // 3   ← tam bölmə! kəsr atılır
+a % b   // 2   ← qalıq
+17.0 / 5  // 3.4
+
+a++;  a--;  a += 3;  a *= 2;   // qısa yazılışlar
+
+// Müqayisə: ==  !=  &gt;  &lt;  &gt;=  &lt;=   → boolean qaytarır
+// Məntiqi:  &amp;&amp; (VƏ)   || (VƏ YA)   ! (DEYİL)
+boolean ok = (a &gt; 10) &amp;&amp; (b &lt; 10);</code></pre>
+<h3>Tip çevirmə (casting)</h3>
+<pre><code>int x = 10;
+double d = x;            // avtomatik (kiçikdən böyüyə)
+double pi = 3.99;
+int i = (int) pi;        // 3 — əl ilə, kəsr itir
+String s = "42";
+int n = Integer.parseInt(s);       // String → int
+String t = String.valueOf(n);      // int → String
+String u = "Yaş: " + n;            // birləşdirmə ilə də String olur</code></pre>
+<h3><code>var</code> — tipin avtomatik təyini (Java 10+)</h3>
+<pre><code>var sheher = "Bakı";   // kompilyator özü String olduğunu bilir</code></pre>
+<h3>İstifadəçidən məlumat almaq — Scanner</h3>
+<pre><code>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Adın: ");
+        String ad = sc.nextLine();
+        System.out.print("Yaşın: ");
+        int yas = sc.nextInt();
+        System.out.println("Salam " + ad + ", 10 ildən sonra " + (yas + 10) + " yaşın olacaq.");
+    }
+}</code></pre>
+<div class="tip">💡 <code>printf</code> ilə formatlı çıxış: <code>System.out.printf("Qiymət: %.2f AZN%n", 12.5);</code> → <code>%d</code> tam, <code>%s</code> mətn, <code>%f</code> kəsr.</div>
+<div class="tasks">
+  <label class="task" data-id="s1t1"><input type="checkbox"><span>İki ədəd al, cəmini, fərqini, hasilini, qismətini və qalığını çap et</span></label>
+  <label class="task" data-id="s1t2"><input type="checkbox"><span>Selsi → Fahrenheit çevirici (F = C × 9/5 + 32)</span></label>
+  <label class="task" data-id="s1t3"><input type="checkbox"><span>Dairənin radiusunu al, sahəsini <code>Math.PI</code> ilə hesabla</span></label>
+  <label class="task" data-id="s1t4"><input type="checkbox"><span>Saniyəni “saat:dəqiqə:saniyə” formatına çevir (<code>/</code> və <code>%</code> ilə)</span></label>
+</div>
+</div>
+</details>
+
+<!-- 2 -->
+<details class="stage" data-id="s2">
+<summary><input type="checkbox" class="stage-cb"><div class="num">2</div><div class="ttl">Şərtlər və dövrlər<small>if/else, switch, for, while, break/continue</small></div></summary>
+<div class="body">
+<h3>if / else if / else</h3>
+<pre><code>int bal = 78;
+if (bal &gt;= 90) {
+    System.out.println("Əla");
+} else if (bal &gt;= 70) {
+    System.out.println("Yaxşı");
+} else {
+    System.out.println("Kafi deyil");
+}</code></pre>
+<h3>Ternary operator</h3>
+<pre><code>String netice = (bal &gt;= 50) ? "Keçdi" : "Kəsildi";</code></pre>
+<h3>switch (müasir yazılış, Java 14+)</h3>
+<pre><code>int gun = 3;
+String ad = switch (gun) {
+    case 1 -&gt; "Bazar ertəsi";
+    case 2 -&gt; "Çərşənbə axşamı";
+    case 3 -&gt; "Çərşənbə";
+    case 6, 7 -&gt; "Həftəsonu";
+    default -&gt; "Digər";
+};</code></pre>
+<div class="tip">💡 Köhnə <code>switch</code>-də <code>case</code>-dən sonra <code>break;</code> yazmasan, növbəti case-lərə “düşür” (fall-through). Yeni <code>-&gt;</code> yazılışında bu problem yoxdur.</div>
+<h3>for dövrü</h3>
+<pre><code>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}
+// başlanğıc; şərt; addım</code></pre>
+<h3>while və do-while</h3>
+<pre><code>int n = 10;
+while (n &gt; 0) {
+    System.out.println(n);
+    n -= 3;
+}
+
+do {
+    // ən azı bir dəfə mütləq işləyir
+} while (false);</code></pre>
+<h3>break və continue</h3>
+<pre><code>for (int i = 1; i &lt;= 10; i++) {
+    if (i == 7) break;       // dövrdən tam çıx
+    if (i % 2 == 0) continue; // bu addımı atla
+    System.out.println(i);   // 1 3 5
+}</code></pre>
+<h3>İç-içə dövrlər</h3>
+<pre><code>for (int i = 1; i &lt;= 9; i++) {
+    for (int j = 1; j &lt;= 9; j++) {
+        System.out.print(i * j + "\t");
+    }
+    System.out.println();
+}</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s2t1"><input type="checkbox"><span>Ədədin müsbət/mənfi/sıfır və cüt/tək olduğunu tap</span></label>
+  <label class="task" data-id="s2t2"><input type="checkbox"><span>Sadə kalkulyator: iki ədəd + operator (<code>switch</code> ilə)</span></label>
+  <label class="task" data-id="s2t3"><input type="checkbox"><span>1-dən 100-ə FizzBuzz</span></label>
+  <label class="task" data-id="s2t4"><input type="checkbox"><span>Ədədin faktorialı və rəqəmləri cəmi</span></label>
+  <label class="task" data-id="s2t5"><input type="checkbox"><span>Ədəd tapmaq oyunu (<code>Random</code> + <code>while</code>, “böyük/kiçik” ipucu)</span></label>
+  <label class="task" data-id="s2t6"><input type="checkbox"><span>Ulduzlarla piramida çək</span></label>
+</div>
+</div>
+</details>
+
+<!-- 3 -->
+<details class="stage" data-id="s3">
+<summary><input type="checkbox" class="stage-cb"><div class="num">3</div><div class="ttl">Massivlər (Arrays)<small>1D, 2D, Arrays sinfi, for-each</small></div></summary>
+<div class="body">
+<h3>Massiv yaratmaq</h3>
+<pre><code>int[] ballar = new int[5];             // 5 elementlik, hamısı 0
+int[] reqemler = {4, 8, 15, 16, 23};   // dəyərlərlə
+String[] adlar = {"Ali", "Leyla", "Murad"};
+
+reqemler[0]        // 4 — indeks 0-dan başlayır!
+reqemler.length    // 5
+reqemler[5]        // ❌ ArrayIndexOutOfBoundsException</code></pre>
+<h3>Massivdə dövr</h3>
+<pre><code>for (int i = 0; i &lt; reqemler.length; i++) {
+    System.out.println(i + ": " + reqemler[i]);
+}
+
+// for-each — indeks lazım deyilsə
+for (int r : reqemler) {
+    System.out.println(r);
+}</code></pre>
+<h3>Arrays köməkçi sinfi</h3>
+<pre><code>import java.util.Arrays;
+
+int[] a = {5, 2, 9, 1};
+Arrays.sort(a);                       // [1, 2, 5, 9]
+System.out.println(Arrays.toString(a));
+int idx = Arrays.binarySearch(a, 5);  // 2
+int[] kopya = Arrays.copyOf(a, a.length);
+Arrays.fill(a, 0);</code></pre>
+<h3>İki ölçülü massiv (matris)</h3>
+<pre><code>int[][] m = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+m[1][2]   // 6
+for (int[] setir : m) {
+    for (int x : setir) System.out.print(x + " ");
+    System.out.println();
+}</code></pre>
+<div class="tip">💡 Massivin ölçüsü <b>sabitdir</b>. Ölçüsü dəyişən siyahı lazım olanda <code>ArrayList</code> istifadə edəcəyik (Mərhələ 9).</div>
+<div class="tasks">
+  <label class="task" data-id="s3t1"><input type="checkbox"><span>Massivin ən böyük, ən kiçik elementi və ortalamasını tap</span></label>
+  <label class="task" data-id="s3t2"><input type="checkbox"><span>Massivi tərsinə çevir (yeni massiv yaratmadan)</span></label>
+  <label class="task" data-id="s3t3"><input type="checkbox"><span>Bubble sort-u özün yaz</span></label>
+  <label class="task" data-id="s3t4"><input type="checkbox"><span>İki matrisi topla və vur</span></label>
+</div>
+</div>
+</details>
+
+<!-- 4 -->
+<details class="stage" data-id="s4">
+<summary><input type="checkbox" class="stage-cb"><div class="num">4</div><div class="ttl">Metodlar (funksiyalar)<small>parametr, return, overloading, rekursiya</small></div></summary>
+<div class="body">
+<h3>Metod yazmaq</h3>
+<pre><code>public class Main {
+    // geri_qaytarma_tipi  ad  (parametrlər)
+    static int cem(int a, int b) {
+        return a + b;
+    }
+
+    static void salamla(String ad) {   // void = heç nə qaytarmır
+        System.out.println("Salam, " + ad);
+    }
+
+    public static void main(String[] args) {
+        int s = cem(3, 4);   // 7
+        salamla("Nazar");
+    }
+}</code></pre>
+<h3>Overloading — eyni ad, fərqli parametrlər</h3>
+<pre><code>static int cem(int a, int b)          { return a + b; }
+static double cem(double a, double b) { return a + b; }
+static int cem(int a, int b, int c)   { return a + b + c; }</code></pre>
+<h3>Varargs — dəyişən sayda arqument</h3>
+<pre><code>static int cemHamisi(int... ededler) {
+    int s = 0;
+    for (int e : ededler) s += e;
+    return s;
+}
+cemHamisi(1, 2, 3, 4);</code></pre>
+<h3>Pass-by-value</h3>
+<p>Java-da arqumentlər həmişə <b>dəyər ilə</b> ötürülür. Primitiv dəyişəni metod daxilində dəyişmək kənardakına təsir etmir. Obyekt/massivdə isə <b>referansın kopyası</b> ötürülür — yəni obyektin daxilini dəyişmək kənarda görünür.</p>
+<h3>Rekursiya — metodun özünü çağırması</h3>
+<pre><code>static long faktorial(int n) {
+    if (n &lt;= 1) return 1;          // dayanma şərti — mütləq!
+    return n * faktorial(n - 1);
+}</code></pre>
+<h3>Scope (görünmə sahəsi)</h3>
+<p>Blok <code>{ }</code> daxilində yaradılan dəyişən yalnız o blokda yaşayır.</p>
+<div class="tasks">
+  <label class="task" data-id="s4t1"><input type="checkbox"><span><code>isPrime(int n)</code> metodu yaz, 1–100 arası sadə ədədləri çap et</span></label>
+  <label class="task" data-id="s4t2"><input type="checkbox"><span>Fibonacci — həm dövrlə, həm rekursiya ilə</span></label>
+  <label class="task" data-id="s4t3"><input type="checkbox"><span><code>isPalindrome(String s)</code> metodu</span></label>
+  <label class="task" data-id="s4t4"><input type="checkbox"><span>Massiv üçün <code>max</code>, <code>min</code>, <code>avg</code> metodları</span></label>
+</div>
+</div>
+</details>
+
+<div class="phase">Hissə 2 · Obyekt Yönümlü Proqramlaşdırma</div>
+
+<!-- 5 -->
+<details class="stage" data-id="s5">
+<summary><input type="checkbox" class="stage-cb"><div class="num">5</div><div class="ttl">OOP I: Sinif və obyekt<small>constructor, this, encapsulation, static</small></div></summary>
+<div class="body">
+<h3>Sinif — şablon, obyekt — ondan yaradılan nüsxə</h3>
+<pre><code>public class Telebe {
+    // sahələr (fields)
+    private String ad;
+    private int yas;
+    private double gpa;
+
+    // konstruktor — obyekt yaradılanda işləyir
+    public Telebe(String ad, int yas) {
+        this.ad = ad;     // this = bu obyektin öz sahəsi
+        this.yas = yas;
+    }
+
+    // metod (davranış)
+    public void tanit() {
+        System.out.println(ad + ", " + yas + " yaş");
+    }
+
+    // getter / setter
+    public int getYas() { return yas; }
+    public void setYas(int yas) {
+        if (yas &lt; 0) throw new IllegalArgumentException("Yaş mənfi ola bilməz");
+        this.yas = yas;
+    }
+}
+
+// istifadə
+Telebe t = new Telebe("Aynur", 20);
+t.tanit();</code></pre>
+<h3>Encapsulation (inkapsulyasiya)</h3>
+<p>Sahələr <code>private</code> olur, kənardan yalnız <b>metodlar vasitəsilə</b> idarə olunur. Bu, obyektin “düzgün vəziyyətdə” qalmasını təmin edir.</p>
+<table>
+<tr><th>Modifikator</th><th>Görünür</th></tr>
+<tr><td>private</td><td>yalnız həmin sinifdə</td></tr>
+<tr><td>(heç nə)</td><td>eyni paketdə</td></tr>
+<tr><td>protected</td><td>paket + alt siniflər</td></tr>
+<tr><td>public</td><td>hər yerdə</td></tr>
+</table>
+<h3>static — obyektə yox, sinfə aid</h3>
+<pre><code>public class Sayac {
+    static int umumiSay = 0;   // bütün obyektlər üçün bir dənə
+    public Sayac() { umumiSay++; }
+}
+new Sayac(); new Sayac();
+System.out.println(Sayac.umumiSay);  // 2</code></pre>
+<h3>Konstruktor overloading və this(...)</h3>
+<pre><code>public Telebe(String ad) {
+    this(ad, 18);   // digər konstruktoru çağırır
+}</code></pre>
+<h3>toString()</h3>
+<pre><code>@Override
+public String toString() {
+    return "Telebe{ad='" + ad + "', yas=" + yas + "}";
+}</code></pre>
+<h3>Yaddaş: Stack və Heap</h3>
+<p>Lokal dəyişənlər və referanslar <b>stack</b>-də, <code>new</code> ilə yaradılan obyektlər <b>heap</b>-də saxlanılır. İstifadə olunmayan obyektləri <b>Garbage Collector</b> avtomatik təmizləyir.</p>
+<div class="tasks">
+  <label class="task" data-id="s5t1"><input type="checkbox"><span><code>BankHesabi</code> sinfi: balans, <code>medaxil()</code>, <code>mexaric()</code> (balansdan çox çıxmasın)</span></label>
+  <label class="task" data-id="s5t2"><input type="checkbox"><span><code>Duzbucaqli</code> sinfi: sahə və perimetr metodları</span></label>
+  <label class="task" data-id="s5t3"><input type="checkbox"><span><code>Kitab</code> sinfi + massivdə 5 kitab, ən bahalısını tap</span></label>
+</div>
+</div>
+</details>
+
+<!-- 6 -->
+<details class="stage" data-id="s6">
+<summary><input type="checkbox" class="stage-cb"><div class="num">6</div><div class="ttl">OOP II: Varislik, polimorfizm, abstraksiya<small>extends, super, abstract, interface, final</small></div></summary>
+<div class="body">
+<h3>Inheritance (varislik)</h3>
+<pre><code>public class Heyvan {
+    protected String ad;
+    public Heyvan(String ad) { this.ad = ad; }
+    public void ses() { System.out.println("..."); }
+}
+
+public class It extends Heyvan {
+    public It(String ad) { super(ad); }   // ata sinfin konstruktoru
+
+    @Override
+    public void ses() { System.out.println(ad + ": Hav-hav!"); }
+}</code></pre>
+<p>Java-da bir sinif yalnız <b>bir</b> sinfi <code>extends</code> edə bilər. Bütün siniflər gizli şəkildə <code>Object</code>-dən törəyir.</p>
+<h3>Polymorphism (polimorfizm)</h3>
+<pre><code>Heyvan[] heyvanlar = { new It("Rex"), new Pisik("Mırmır") };
+for (Heyvan h : heyvanlar) {
+    h.ses();    // hər biri öz versiyasını çağırır — runtime-da qərar verilir
+}</code></pre>
+<h3>Abstract sinif</h3>
+<pre><code>public abstract class Fiqur {
+    public abstract double sahe();     // gövdəsi yoxdur
+    public void cap() { System.out.println("Sahə: " + sahe()); }
+}
+public class Daire extends Fiqur {
+    private double r;
+    public Daire(double r) { this.r = r; }
+    public double sahe() { return Math.PI * r * r; }
+}
+// new Fiqur() ❌ — abstract sinifdən obyekt yaratmaq olmaz</code></pre>
+<h3>Interface — müqavilə</h3>
+<pre><code>public interface Odenile {
+    double mebleg();
+    default String valyuta() { return "AZN"; }   // default metod
+}
+public class Faktura implements Odenile, Comparable&lt;Faktura&gt; {
+    ...
+}</code></pre>
+<p>Sinif bir neçə interfeysi <code>implements</code> edə bilər.</p>
+<table>
+<tr><th></th><th>Abstract class</th><th>Interface</th></tr>
+<tr><td>Sahə (state)</td><td>ola bilər</td><td>yalnız sabitlər</td></tr>
+<tr><td>Konstruktor</td><td>var</td><td>yox</td></tr>
+<tr><td>Çoxlu varislik</td><td>yox</td><td>var</td></tr>
+<tr><td>Nə vaxt</td><td>“is-a”, ortaq kod</td><td>“can-do”, bacarıq</td></tr>
+</table>
+<h3>final</h3>
+<ul>
+  <li><code>final</code> dəyişən — dəyişdirilə bilməz</li>
+  <li><code>final</code> metod — override olunmaz</li>
+  <li><code>final</code> sinif — extends olunmaz (məs. <code>String</code>)</li>
+</ul>
+<h3>Composition &gt; Inheritance</h3>
+<p>Çox vaxt “bir obyektin içində digərini saxlamaq” (has-a) varislikdən daha çevikdir: <code>Avtomobil</code> <b>has-a</b> <code>Muherrik</code>.</p>
+<h3>OOP-un 4 sütunu</h3>
+<p><b>Encapsulation</b>, <b>Inheritance</b>, <b>Polymorphism</b>, <b>Abstraction</b> — müsahibələrdə mütləq soruşulur.</p>
+<div class="tasks">
+  <label class="task" data-id="s6t1"><input type="checkbox"><span><code>Isci</code> → <code>Menecer</code>, <code>Proqramci</code>: hər birinin maaş hesablaması fərqli</span></label>
+  <label class="task" data-id="s6t2"><input type="checkbox"><span><code>Fiqur</code> abstract sinfi + 3 alt sinif, ümumi sahəni hesabla</span></label>
+  <label class="task" data-id="s6t3"><input type="checkbox"><span><code>Ucabilen</code>, <code>Uzebilen</code> interfeysləri + <code>Ordek</code> sinfi</span></label>
+</div>
+</div>
+</details>
+
+<!-- 7 -->
+<details class="stage" data-id="s7">
+<summary><input type="checkbox" class="stage-cb"><div class="num">7</div><div class="ttl">String, StringBuilder, Wrapper, Math<small>mətnlərlə iş və köməkçi siniflər</small></div></summary>
+<div class="body">
+<h3>String metodları</h3>
+<pre><code>String s = "  Salam Java  ";
+s.length()             // 14
+s.trim()               // "Salam Java"
+s.toUpperCase()        // "  SALAM JAVA  "
+s.contains("Java")     // true
+s.indexOf("a")         // 3
+s.charAt(2)            // 'S'
+s.substring(2, 7)      // "Salam"
+s.replace("Java", "Kotlin")
+s.split(" ")           // String[]
+s.isBlank()            // false
+String.join("-", "a", "b", "c")   // "a-b-c"
+"ab".repeat(3)         // "ababab"</code></pre>
+<h3>⚠️ Müqayisə: == yox, equals()</h3>
+<pre><code>String a = new String("salam");
+String b = "salam";
+a == b           // false — fərqli obyektlər
+a.equals(b)      // true  — məzmun eyni
+a.equalsIgnoreCase("SALAM")  // true</code></pre>
+<h3>String dəyişməzdir (immutable)</h3>
+<p>Hər dəyişiklik yeni obyekt yaradır. Dövrdə çoxlu birləşdirmə üçün <code>StringBuilder</code> istifadə et:</p>
+<pre><code>StringBuilder sb = new StringBuilder();
+for (int i = 0; i &lt; 1000; i++) sb.append(i).append(",");
+sb.reverse();
+String netice = sb.toString();</code></pre>
+<h3>Text block (Java 15+)</h3>
+<pre><code>String json = """
+    {
+      "ad": "Nazar",
+      "dil": "Java"
+    }
+    """;</code></pre>
+<h3>Wrapper siniflər</h3>
+<p>Hər primitivin obyekt qarşılığı var: <code>Integer, Double, Boolean, Character, Long</code>... Kolleksiyalar yalnız obyekt saxlaya bildiyi üçün lazımdır. Avtomatik çevrilmə: <b>autoboxing / unboxing</b>.</p>
+<pre><code>Integer x = 5;          // autoboxing
+int y = x;              // unboxing
+Integer.MAX_VALUE
+Character.isDigit('7')</code></pre>
+<h3>Math</h3>
+<pre><code>Math.max(3, 7)  Math.abs(-5)  Math.pow(2, 10)  Math.sqrt(16)
+Math.round(2.5) Math.floor(2.9) Math.ceil(2.1)  Math.random()</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s7t1"><input type="checkbox"><span>Cümlədəki sözləri say, ən uzun sözü tap</span></label>
+  <label class="task" data-id="s7t2"><input type="checkbox"><span>Saitlərin sayını hesabla</span></label>
+  <label class="task" data-id="s7t3"><input type="checkbox"><span>İki sözün anagram olduğunu yoxla</span></label>
+  <label class="task" data-id="s7t4"><input type="checkbox"><span>Şifrə gücü yoxlayıcısı (uzunluq, rəqəm, böyük hərf, simvol)</span></label>
+</div>
+</div>
+</details>
+
+<!-- 8 -->
+<details class="stage" data-id="s8">
+<summary><input type="checkbox" class="stage-cb"><div class="num">8</div><div class="ttl">Exception handling (xətalar)<small>try/catch/finally, checked vs unchecked, custom</small></div></summary>
+<div class="body">
+<h3>try / catch / finally</h3>
+<pre><code>try {
+    int n = Integer.parseInt("abc");
+} catch (NumberFormatException e) {
+    System.out.println("Ədəd deyil: " + e.getMessage());
+} catch (Exception e) {
+    System.out.println("Başqa xəta");
+} finally {
+    System.out.println("Həmişə işləyir");
+}</code></pre>
+<h3>İerarxiya</h3>
+<pre><code>Throwable
+ ├── Error            (OutOfMemoryError — tutma!)
+ └── Exception
+      ├── IOException, SQLException ...   ← CHECKED (mütləq tutmalı/elan etməli)
+      └── RuntimeException                ← UNCHECKED
+           ├── NullPointerException
+           ├── ArrayIndexOutOfBoundsException
+           ├── IllegalArgumentException
+           └── ArithmeticException</code></pre>
+<h3>throw və throws</h3>
+<pre><code>public void oxu(String yol) throws IOException {   // elan edir
+    if (yol == null) throw new IllegalArgumentException("yol boşdur"); // atır
+    ...
+}</code></pre>
+<h3>Öz exception-ını yaratmaq</h3>
+<pre><code>public class KifayetsizBalansException extends RuntimeException {
+    public KifayetsizBalansException(String msj) { super(msj); }
+}</code></pre>
+<h3>try-with-resources</h3>
+<pre><code>try (Scanner sc = new Scanner(new File("data.txt"))) {
+    while (sc.hasNextLine()) System.out.println(sc.nextLine());
+}   // sc avtomatik bağlanır</code></pre>
+<div class="tip">💡 Boş <code>catch {}</code> yazma — xətanı “udmaq” ən pis vərdişlərdən biridir. Ən azı log et.</div>
+<div class="tasks">
+  <label class="task" data-id="s8t1"><input type="checkbox"><span>Kalkulyatora sıfıra bölmə və səhv giriş qorunması əlavə et</span></label>
+  <label class="task" data-id="s8t2"><input type="checkbox"><span><code>BankHesabi</code>-na custom exception əlavə et</span></label>
+  <label class="task" data-id="s8t3"><input type="checkbox"><span>İstifadəçi düzgün ədəd yazana qədər təkrar soruş</span></label>
+</div>
+</div>
+</details>
+
+<div class="phase">Hissə 3 · Orta səviyyə</div>
+
+<!-- 9 -->
+<details class="stage" data-id="s9">
+<summary><input type="checkbox" class="stage-cb"><div class="num">9</div><div class="ttl">Collections Framework<small>List, Set, Map, Queue, equals/hashCode</small></div></summary>
+<div class="body">
+<h3>Ümumi xəritə</h3>
+<pre><code>Collection
+ ├── List   → ArrayList, LinkedList          (sıralı, təkrar olar)
+ ├── Set    → HashSet, LinkedHashSet, TreeSet (təkrar olmaz)
+ └── Queue  → ArrayDeque, PriorityQueue
+Map         → HashMap, LinkedHashMap, TreeMap (açar → dəyər)</code></pre>
+<h3>ArrayList</h3>
+<pre><code>import java.util.*;
+
+List&lt;String&gt; meyveler = new ArrayList&lt;&gt;();
+meyveler.add("alma");
+meyveler.add("armud");
+meyveler.add(0, "nar");
+meyveler.get(1);           // "alma"
+meyveler.remove("armud");
+meyveler.size();
+meyveler.contains("nar");
+Collections.sort(meyveler);
+for (String m : meyveler) System.out.println(m);
+
+List&lt;Integer&gt; sabit = List.of(1, 2, 3);  // dəyişməz siyahı</code></pre>
+<h3>HashSet</h3>
+<pre><code>Set&lt;String&gt; unikal = new HashSet&lt;&gt;(List.of("a", "b", "a"));
+// [a, b] — təkrarlar silinir. TreeSet — sıralı saxlayır.</code></pre>
+<h3>HashMap</h3>
+<pre><code>Map&lt;String, Integer&gt; yaslar = new HashMap&lt;&gt;();
+yaslar.put("Ali", 25);
+yaslar.put("Leyla", 30);
+yaslar.get("Ali");                    // 25
+yaslar.getOrDefault("Murad", 0);      // 0
+yaslar.containsKey("Leyla");
+yaslar.merge("Ali", 1, Integer::sum); // 26
+
+for (Map.Entry&lt;String, Integer&gt; e : yaslar.entrySet()) {
+    System.out.println(e.getKey() + " → " + e.getValue());
+}</code></pre>
+<h3>Hansını seçim?</h3>
+<table>
+<tr><th>Ehtiyac</th><th>Seçim</th></tr>
+<tr><td>Sıralı siyahı, indekslə oxu</td><td>ArrayList</td></tr>
+<tr><td>Unikal elementlər</td><td>HashSet</td></tr>
+<tr><td>Açar-dəyər axtarışı</td><td>HashMap</td></tr>
+<tr><td>Sıralanmış açarlar</td><td>TreeMap</td></tr>
+<tr><td>Stack / Queue</td><td>ArrayDeque</td></tr>
+<tr><td>Prioritetə görə</td><td>PriorityQueue</td></tr>
+</table>
+<h3>equals() və hashCode()</h3>
+<p>Öz obyektini <code>HashSet</code>/<code>HashMap</code> açarı kimi istifadə edəcəksənsə, hər ikisini <b>birlikdə</b> override etməlisən (IntelliJ: Alt+Insert → equals() and hashCode()).</p>
+<h3>Sıralama: Comparable və Comparator</h3>
+<pre><code>telebeler.sort(Comparator.comparing(Telebe::getGpa).reversed()
+                         .thenComparing(Telebe::getAd));</code></pre>
+<h3>Iterator ilə təhlükəsiz silmək</h3>
+<pre><code>Iterator&lt;Integer&gt; it = list.iterator();
+while (it.hasNext()) if (it.next() % 2 == 0) it.remove();
+// və ya: list.removeIf(x -&gt; x % 2 == 0);</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s9t1"><input type="checkbox"><span>Mətndə hər sözün neçə dəfə təkrarlandığını <code>HashMap</code> ilə say</span></label>
+  <label class="task" data-id="s9t2"><input type="checkbox"><span>Telefon kitabçası: əlavə et, sil, axtar, siyahıla (konsol menyusu)</span></label>
+  <label class="task" data-id="s9t3"><input type="checkbox"><span>Tələbələri GPA-ya görə sırala (Comparator)</span></label>
+  <label class="task" data-id="s9t4"><input type="checkbox"><span>Mötərizələrin balansını Stack (<code>ArrayDeque</code>) ilə yoxla</span></label>
+</div>
+</div>
+</details>
+
+<!-- 10 -->
+<details class="stage" data-id="s10">
+<summary><input type="checkbox" class="stage-cb"><div class="num">10</div><div class="ttl">Generics<small>tip parametrləri, bounded types, wildcard</small></div></summary>
+<div class="body">
+<h3>Niyə lazımdır?</h3>
+<p>Generics kodu <b>tip-təhlükəsiz</b> və təkrar istifadə edilə bilən edir. <code>List&lt;String&gt;</code>-ə səhvən <code>Integer</code> qoya bilməzsən — xəta kompilyasiya zamanı çıxır.</p>
+<h3>Generic sinif</h3>
+<pre><code>public class Qutu&lt;T&gt; {
+    private T deyer;
+    public void qoy(T d) { deyer = d; }
+    public T al() { return deyer; }
+}
+Qutu&lt;String&gt; q = new Qutu&lt;&gt;();
+q.qoy("salam");
+
+public class Cut&lt;K, V&gt; {
+    private final K acar; private final V deyer;
+    ...
+}</code></pre>
+<h3>Generic metod</h3>
+<pre><code>static &lt;T&gt; void capEt(List&lt;T&gt; list) {
+    for (T x : list) System.out.println(x);
+}</code></pre>
+<h3>Bounded types</h3>
+<pre><code>static &lt;T extends Number&gt; double cem(List&lt;T&gt; list) {
+    double s = 0;
+    for (T x : list) s += x.doubleValue();
+    return s;
+}</code></pre>
+<h3>Wildcard: ? extends / ? super (PECS)</h3>
+<pre><code>void oxu(List&lt;? extends Number&gt; list)  // Producer → yalnız oxu
+void yaz(List&lt;? super Integer&gt; list)   // Consumer → yaza bilərsən</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s10t1"><input type="checkbox"><span>Öz generic <code>Stack&lt;T&gt;</code> sinfini yaz (push, pop, peek, isEmpty)</span></label>
+  <label class="task" data-id="s10t2"><input type="checkbox"><span>Generic <code>max(List&lt;T extends Comparable&lt;T&gt;&gt;)</code> metodu</span></label>
+</div>
+</div>
+</details>
+
+<!-- 11 -->
+<details class="stage" data-id="s11">
+<summary><input type="checkbox" class="stage-cb"><div class="num">11</div><div class="ttl">Lambda, Stream API, Optional<small>funksional proqramlaşdırma</small></div></summary>
+<div class="body">
+<h3>Lambda ifadəsi</h3>
+<pre><code>// (parametrlər) -&gt; ifadə
+Comparator&lt;String&gt; c = (a, b) -&gt; a.length() - b.length();
+Runnable r = () -&gt; System.out.println("işlədi");</code></pre>
+<h3>Hazır funksional interfeyslər</h3>
+<table>
+<tr><th>İnterfeys</th><th>Metod</th><th>Nümunə</th></tr>
+<tr><td>Predicate&lt;T&gt;</td><td>boolean test(T)</td><td><code>x -&gt; x &gt; 0</code></td></tr>
+<tr><td>Function&lt;T,R&gt;</td><td>R apply(T)</td><td><code>s -&gt; s.length()</code></td></tr>
+<tr><td>Consumer&lt;T&gt;</td><td>void accept(T)</td><td><code>x -&gt; print(x)</code></td></tr>
+<tr><td>Supplier&lt;T&gt;</td><td>T get()</td><td><code>() -&gt; new ArrayList&lt;&gt;()</code></td></tr>
+<tr><td>BinaryOperator&lt;T&gt;</td><td>T apply(T,T)</td><td><code>(a,b) -&gt; a+b</code></td></tr>
+</table>
+<h3>Method reference</h3>
+<pre><code>list.forEach(System.out::println);
+list.stream().map(String::toUpperCase);</code></pre>
+<h3>Stream API</h3>
+<pre><code>List&lt;Integer&gt; ededler = List.of(5, 3, 8, 1, 9, 2, 8);
+
+List&lt;Integer&gt; netice = ededler.stream()
+    .filter(x -&gt; x % 2 == 0)     // cütlər
+    .map(x -&gt; x * 10)            // 10-a vur
+    .distinct()
+    .sorted()
+    .toList();                   // [20, 80]
+
+int cem = ededler.stream().mapToInt(Integer::intValue).sum();
+double orta = ededler.stream().mapToInt(i -&gt; i).average().orElse(0);
+long say = ededler.stream().filter(x -&gt; x &gt; 4).count();
+boolean var = ededler.stream().anyMatch(x -&gt; x == 9);
+
+// Qruplaşdırma
+Map&lt;String, List&lt;Telebe&gt;&gt; qrup = telebeler.stream()
+    .collect(Collectors.groupingBy(Telebe::getFakulte));
+
+String adlar = telebeler.stream()
+    .map(Telebe::getAd)
+    .collect(Collectors.joining(", "));</code></pre>
+<p><b>Ara əməliyyatlar</b> (lazy): <code>filter, map, sorted, distinct, limit, skip, flatMap</code>.<br><b>Son əməliyyatlar</b>: <code>toList, collect, forEach, count, reduce, findFirst, anyMatch</code>.</p>
+<h3>Optional — null-dan qorunmaq</h3>
+<pre><code>Optional&lt;Telebe&gt; t = telebeler.stream()
+    .filter(x -&gt; x.getAd().equals("Ali")).findFirst();
+
+String ad = t.map(Telebe::getAd).orElse("tapılmadı");
+t.ifPresent(x -&gt; System.out.println(x));</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s11t1"><input type="checkbox"><span>Tələbə siyahısı: GPA &gt; 3 olanların adlarını əlifba sırası ilə çıxar</span></label>
+  <label class="task" data-id="s11t2"><input type="checkbox"><span>Məhsulları kateqoriyaya görə qrupla, hər qrupun cəm qiymətini tap</span></label>
+  <label class="task" data-id="s11t3"><input type="checkbox"><span>Əvvəlki tapşırıqları (söz sayma və s.) Stream ilə yenidən yaz</span></label>
+</div>
+</div>
+</details>
+
+<!-- 12 -->
+<details class="stage" data-id="s12">
+<summary><input type="checkbox" class="stage-cb"><div class="num">12</div><div class="ttl">Müasir Java: enum, record, sealed, pattern matching<small>Java 14–21 yenilikləri</small></div></summary>
+<div class="body">
+<h3>enum</h3>
+<pre><code>public enum Status {
+    YENI("Yeni"), PROSESDE("Prosesdə"), BITDI("Bitdi");
+    private final String etiket;
+    Status(String e) { etiket = e; }
+    public String getEtiket() { return etiket; }
+}
+Status s = Status.YENI;
+Status.values();   Status.valueOf("BITDI");</code></pre>
+<h3>record — dəyişməz məlumat daşıyıcısı (Java 16+)</h3>
+<pre><code>public record Mehsul(String ad, double qiymet) {
+    public Mehsul {   // compact constructor — yoxlama
+        if (qiymet &lt; 0) throw new IllegalArgumentException();
+    }
+}
+var m = new Mehsul("Çay", 3.5);
+m.ad();  m.qiymet();   // getter-lər, equals, hashCode, toString avtomatik</code></pre>
+<h3>Pattern matching</h3>
+<pre><code>// instanceof
+if (obj instanceof String s &amp;&amp; s.length() &gt; 3) {
+    System.out.println(s.toUpperCase());
+}
+
+// switch ilə (Java 21)
+String tesvir = switch (fiqur) {
+    case Daire d    -&gt; "Dairə, r=" + d.r();
+    case Kvadrat k  -&gt; "Kvadrat, a=" + k.a();
+    default         -&gt; "Naməlum";
+};</code></pre>
+<h3>sealed — kim extends edə bilər?</h3>
+<pre><code>public sealed interface Fiqur permits Daire, Kvadrat {}
+public record Daire(double r) implements Fiqur {}
+public record Kvadrat(double a) implements Fiqur {}</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s12t1"><input type="checkbox"><span>Svetofor üçün <code>enum</code> + hər rəngin müddəti</span></label>
+  <label class="task" data-id="s12t2"><input type="checkbox"><span>Köhnə “POJO” siniflərindən birini <code>record</code>-a çevir</span></label>
+  <label class="task" data-id="s12t3"><input type="checkbox"><span>sealed + record + switch pattern ilə fiqurların sahəsini hesabla</span></label>
+</div>
+</div>
+</details>
+
+<!-- 13 -->
+<details class="stage" data-id="s13">
+<summary><input type="checkbox" class="stage-cb"><div class="num">13</div><div class="ttl">Fayllarla iş (I/O, NIO)<small>Files, Path, oxuma/yazma, CSV</small></div></summary>
+<div class="body">
+<h3>java.nio.file — müasir yol</h3>
+<pre><code>import java.nio.file.*;
+import java.io.IOException;
+
+Path yol = Path.of("qeydler.txt");
+
+// yazmaq
+Files.writeString(yol, "Birinci sətir\n");
+Files.writeString(yol, "İkinci sətir\n", StandardOpenOption.APPEND);
+
+// oxumaq
+String hamisi = Files.readString(yol);
+List&lt;String&gt; setirler = Files.readAllLines(yol);
+
+// böyük fayl — stream ilə
+try (var lines = Files.lines(yol)) {
+    lines.filter(l -&gt; l.contains("xəta")).forEach(System.out::println);
+}
+
+Files.exists(yol);
+Files.createDirectories(Path.of("data/2026"));
+Files.copy(a, b, StandardCopyOption.REPLACE_EXISTING);
+Files.delete(yol);</code></pre>
+<h3>BufferedReader / BufferedWriter (klassik)</h3>
+<pre><code>try (BufferedWriter w = Files.newBufferedWriter(Path.of("out.txt"))) {
+    w.write("salam");
+    w.newLine();
+}</code></pre>
+<h3>CSV oxumaq</h3>
+<pre><code>List&lt;Mehsul&gt; mehsullar = Files.lines(Path.of("mehsullar.csv"))
+    .skip(1)                                  // başlıq
+    .map(l -&gt; l.split(","))
+    .map(p -&gt; new Mehsul(p[0], Double.parseDouble(p[1])))
+    .toList();</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s13t1"><input type="checkbox"><span>Telefon kitabçasını fayla yadda saxla və açılışda oxu</span></label>
+  <label class="task" data-id="s13t2"><input type="checkbox"><span>CSV-dən satış məlumatlarını oxu, aylıq hesabat yarat</span></label>
+  <label class="task" data-id="s13t3"><input type="checkbox"><span>Qovluqdakı faylları uzantıya görə alt qovluqlara düzən proqram</span></label>
+</div>
+</div>
+</details>
+
+<!-- 14 -->
+<details class="stage" data-id="s14">
+<summary><input type="checkbox" class="stage-cb"><div class="num">14</div><div class="ttl">Multithreading və concurrency<small>Thread, Executor, synchronized, CompletableFuture, virtual threads</small></div></summary>
+<div class="body">
+<h3>Thread yaratmaq</h3>
+<pre><code>Thread t = new Thread(() -&gt; {
+    for (int i = 0; i &lt; 5; i++) System.out.println("İş " + i);
+});
+t.start();      // run() yox, start()!
+t.join();       // bitməsini gözlə</code></pre>
+<h3>Race condition və synchronized</h3>
+<pre><code>class Sayac {
+    private int deyer = 0;
+    public synchronized void artir() { deyer++; }   // eyni anda bir thread
+}
+// və ya: AtomicInteger sayac = new AtomicInteger(); sayac.incrementAndGet();</code></pre>
+<h3>ExecutorService — thread hovuzu</h3>
+<pre><code>ExecutorService ex = Executors.newFixedThreadPool(4);
+Future&lt;Integer&gt; f = ex.submit(() -&gt; agirHesab());
+Integer netice = f.get();   // gözləyir
+ex.shutdown();</code></pre>
+<h3>CompletableFuture — asinxron zəncir</h3>
+<pre><code>CompletableFuture.supplyAsync(() -&gt; istifadeciniYukle(5))
+    .thenApply(u -&gt; u.getAd())
+    .thenAccept(System.out::println)
+    .exceptionally(e -&gt; { System.out.println("Xəta"); return null; });</code></pre>
+<h3>Virtual threads (Java 21) 🚀</h3>
+<pre><code>try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (int i = 0; i &lt; 10_000; i++) {
+        int n = i;
+        ex.submit(() -&gt; { Thread.sleep(1000); return n; });
+    }
+}   // 10 000 yüngül thread — rahatlıqla</code></pre>
+<p>Thread-safe kolleksiyalar: <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, <code>BlockingQueue</code>.</p>
+<div class="tasks">
+  <label class="task" data-id="s14t1"><input type="checkbox"><span>2 thread ilə sayğacı 1 000 000-a qədər artır — əvvəl xətanı gör, sonra düzəlt</span></label>
+  <label class="task" data-id="s14t2"><input type="checkbox"><span>10 URL-i paralel yüklə (<code>HttpClient</code> + Executor)</span></label>
+  <label class="task" data-id="s14t3"><input type="checkbox"><span>Producer–Consumer nümunəsini <code>BlockingQueue</code> ilə qur</span></label>
+</div>
+</div>
+</details>
+
+<div class="phase">Hissə 4 · Peşəkar alətlər</div>
+
+<!-- 15 -->
+<details class="stage" data-id="s15">
+<summary><input type="checkbox" class="stage-cb"><div class="num">15</div><div class="ttl">Git, Maven/Gradle və paketlər<small>layihə strukturu, asılılıqlar</small></div></summary>
+<div class="body">
+<h3>Paketlər</h3>
+<pre><code>package az.nazar.bank.model;   // faylın ən başında
+import az.nazar.bank.service.HesabService;</code></pre>
+<h3>Maven layihə strukturu</h3>
+<pre><code>my-app/
+ ├── pom.xml
+ └── src/
+     ├── main/java/az/nazar/App.java
+     ├── main/resources/
+     └── test/java/az/nazar/AppTest.java</code></pre>
+<h3>pom.xml-də asılılıq</h3>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+    &lt;version&gt;5.11.0&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<pre><code>mvn clean package     // build + test + jar
+mvn test
+java -jar target/my-app.jar</code></pre>
+<p><b>Gradle</b> — alternativ (Android və bir çox yeni layihələrdə). Biri öyrənsən, digəri asandır.</p>
+<h3>Git əsasları</h3>
+<pre><code>git init
+git add .
+git commit -m "ilk commit"
+git branch feature/login
+git switch feature/login
+git push origin main</code></pre>
+<div class="tasks">
+  <label class="task" data-id="s15t1"><input type="checkbox"><span>IntelliJ-də Maven layihəsi yarat, kodu paketlərə böl</span></label>
+  <label class="task" data-id="s15t2"><input type="checkbox"><span>GitHub hesabı aç, layihəni push et</span></label>
+  <label class="task" data-id="s15t3"><input type="checkbox"><span>Xarici kitabxana əlavə et (məs. Jackson) və JSON oxu</span></label>
+</div>
+</div>
+</details>
+
+<!-- 16 -->
+<details class="stage" data-id="s16">
+<summary><input type="checkbox" class="stage-cb"><div class="num">16</div><div class="ttl">Unit testing — JUnit 5 və Mockito<small>test yazmaq vərdişi</small></div></summary>
+<div class="body">
+<pre><code>import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class KalkulyatorTest {
+    Kalkulyator k;
+
+    @BeforeEach
+    void setUp() { k = new Kalkulyator(); }
+
+    @Test
+    void cem_ikiMusbet() {
+        assertEquals(5, k.cem(2, 3));
+    }
+
+    @Test
+    void bolme_sifira_xetaAtir() {
+        assertThrows(ArithmeticException.class, () -&gt; k.bol(1, 0));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1,1,2", "2,3,5", "-1,1,0"})
+    void cem_cedvel(int a, int b, int g) {
+        assertEquals(g, k.cem(a, b));
+    }
+}</code></pre>
+<h3>Mockito — asılılığı saxtalaşdırmaq</h3>
+<pre><code>HesabRepository repo = mock(HesabRepository.class);
+when(repo.tap(1L)).thenReturn(Optional.of(new Hesab(1L, 100)));
+verify(repo).yaddaSaxla(any());</code></pre>
+<p>Struktur: <b>Arrange – Act – Assert</b>. TDD-ni də sına: əvvəl test, sonra kod.</p>
+<div class="tasks">
+  <label class="task" data-id="s16t1"><input type="checkbox"><span><code>BankHesabi</code> üçün ən azı 8 test yaz</span></label>
+  <label class="task" data-id="s16t2"><input type="checkbox"><span>Bir funksiyanı TDD ilə yaz (məs. Roma rəqəmləri çevirici)</span></label>
+</div>
+</div>
+</details>
+
+<!-- 17 -->
+<details class="stage" data-id="s17">
+<summary><input type="checkbox" class="stage-cb"><div class="num">17</div><div class="ttl">SQL və JDBC<small>verilənlər bazası ilə əlaqə</small></div></summary>
+<div class="body">
+<h3>SQL əsasları (PostgreSQL tövsiyə olunur)</h3>
+<pre><code>CREATE TABLE telebe (id SERIAL PRIMARY KEY, ad VARCHAR(50), gpa NUMERIC(3,2));
+INSERT INTO telebe (ad, gpa) VALUES ('Ali', 3.4);
+SELECT * FROM telebe WHERE gpa &gt; 3 ORDER BY gpa DESC;
+UPDATE telebe SET gpa = 3.8 WHERE id = 1;
+DELETE FROM telebe WHERE id = 1;
+-- JOIN, GROUP BY, HAVING, indekslər — bunları da öyrən</code></pre>
+<h3>JDBC</h3>
+<pre><code>String url = "jdbc:postgresql://localhost:5432/mekteb";
+try (Connection c = DriverManager.getConnection(url, "user", "pass");
+     PreparedStatement ps = c.prepareStatement(
+         "SELECT id, ad FROM telebe WHERE gpa &gt; ?")) {
+    ps.setDouble(1, 3.0);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getInt("id") + " " + rs.getString("ad"));
+        }
+    }
+}</code></pre>
+<div class="tip">⚠️ Həmişə <code>PreparedStatement</code> istifadə et — String birləşdirmə ilə SQL yazmaq <b>SQL injection</b> boşluğu yaradır.</div>
+<p>Transaction: <code>c.setAutoCommit(false); ... c.commit(); / c.rollback();</code></p>
+<div class="tasks">
+  <label class="task" data-id="s17t1"><input type="checkbox"><span>PostgreSQL (və ya Docker-də) quraşdır</span></label>
+  <label class="task" data-id="s17t2"><input type="checkbox"><span>Telefon kitabçasını faylda yox, DB-də saxla (CRUD)</span></label>
+  <label class="task" data-id="s17t3"><input type="checkbox"><span>DAO / Repository pattern ilə kodu ayır</span></label>
+</div>
+</div>
+</details>
+
+<!-- 18 -->
+<details class="stage" data-id="s18">
+<summary><input type="checkbox" class="stage-cb"><div class="num">18</div><div class="ttl">Spring Boot — REST API<small>backend developer yolu</small></div></summary>
+<div class="body">
+<p>Spring Boot — Java backend dünyasının de-fakto standartı. Layihəni <b>start.spring.io</b>-dan yarat: <i>Spring Web, Spring Data JPA, PostgreSQL Driver, Validation, Lombok</i>.</p>
+<h3>Qatlar (layers)</h3>
+<pre><code>Controller  →  Service  →  Repository  →  Database
+ (HTTP)       (biznes)      (JPA)</code></pre>
+<h3>Entity</h3>
+<pre><code>@Entity
+public class Mehsul {
+    @Id @GeneratedValue
+    private Long id;
+    private String ad;
+    private BigDecimal qiymet;
+    // getter/setter
+}</code></pre>
+<h3>Repository</h3>
+<pre><code>public interface MehsulRepository extends JpaRepository&lt;Mehsul, Long&gt; {
+    List&lt;Mehsul&gt; findByAdContainingIgnoreCase(String ad);
+}</code></pre>
+<h3>Service</h3>
+<pre><code>@Service
+public class MehsulService {
+    private final MehsulRepository repo;
+    public MehsulService(MehsulRepository repo) { this.repo = repo; } // DI
+    public List&lt;Mehsul&gt; hamisi() { return repo.findAll(); }
+    public Mehsul tap(Long id) {
+        return repo.findById(id).orElseThrow(() -&gt; new TapilmadiException(id));
+    }
+}</code></pre>
+<h3>Controller</h3>
+<pre><code>@RestController
+@RequestMapping("/api/mehsullar")
+public class MehsulController {
+    private final MehsulService service;
+    public MehsulController(MehsulService s) { this.service = s; }
+
+    @GetMapping           public List&lt;Mehsul&gt; hamisi() { return service.hamisi(); }
+    @GetMapping("/{id}")  public Mehsul bir(@PathVariable Long id) { return service.tap(id); }
+    @PostMapping          public Mehsul yarat(@Valid @RequestBody Mehsul m) { ... }
+    @DeleteMapping("/{id}") public void sil(@PathVariable Long id) { ... }
+}</code></pre>
+<h3>application.properties</h3>
+<pre><code>spring.datasource.url=jdbc:postgresql://localhost:5432/magaza
+spring.datasource.username=postgres
+spring.jpa.hibernate.ddl-auto=update</code></pre>
+<h3>Bundan sonra öyrənəcəklərin</h3>
+<ul>
+  <li>DTO və validation (<code>@NotBlank</code>, <code>@Min</code>)</li>
+  <li>Global exception handling — <code>@RestControllerAdvice</code></li>
+  <li>Spring Security + JWT</li>
+  <li>Flyway/Liquibase migrasiyaları</li>
+  <li>Docker, docker-compose</li>
+  <li>Swagger/OpenAPI sənədləşməsi</li>
+</ul>
+<div class="tasks">
+  <label class="task" data-id="s18t1"><input type="checkbox"><span>Mağaza üçün CRUD REST API yarat, Postman ilə test et</span></label>
+  <label class="task" data-id="s18t2"><input type="checkbox"><span>Validation və xəta cavablarını əlavə et</span></label>
+  <label class="task" data-id="s18t3"><input type="checkbox"><span>JWT ilə login/qeydiyyat qur</span></label>
+  <label class="task" data-id="s18t4"><input type="checkbox"><span>Docker-də işə sal və GitHub-a yüklə</span></label>
+</div>
+</div>
+</details>
+
+<!-- 19 -->
+<details class="stage" data-id="s19">
+<summary><input type="checkbox" class="stage-cb"><div class="num">19</div><div class="ttl">Alqoritmlər, Design Patterns və portfel<small>müsahibəyə hazırlıq</small></div></summary>
+<div class="body">
+<h3>Data structures &amp; Algorithms</h3>
+<ul>
+  <li>Big-O notasiyası: O(1), O(log n), O(n), O(n log n), O(n²)</li>
+  <li>Axtarış: linear, binary search</li>
+  <li>Sıralama: bubble, selection, insertion, merge, quick sort</li>
+  <li>Strukturlar: linked list, stack, queue, hash table, tree, BST, heap, graph</li>
+  <li>Texnikalar: two pointers, sliding window, rekursiya, BFS/DFS, dynamic programming</li>
+  <li>Məşq: LeetCode (Easy → Medium), HackerRank Java bölməsi</li>
+</ul>
+<h3>Design patterns</h3>
+<table>
+<tr><th>Qrup</th><th>Nümunələr</th></tr>
+<tr><td>Creational</td><td>Singleton, Builder, Factory</td></tr>
+<tr><td>Structural</td><td>Adapter, Decorator, Facade</td></tr>
+<tr><td>Behavioral</td><td>Strategy, Observer, Template Method</td></tr>
+</table>
+<h3>Təmiz kod prinsipləri</h3>
+<ul>
+  <li><b>SOLID</b>: Single responsibility, Open/closed, Liskov, Interface segregation, Dependency inversion</li>
+  <li>DRY, KISS, YAGNI</li>
+  <li>Mənalı adlar, qısa metodlar, test yazmaq</li>
+</ul>
+<h3>JVM dərinləşmə (müsahibə üçün)</h3>
+<ul>
+  <li>Heap vs Stack, Garbage Collection növləri (G1, ZGC)</li>
+  <li>String pool, <code>equals</code>/<code>hashCode</code> müqaviləsi</li>
+  <li>HashMap daxildən necə işləyir</li>
+  <li>Checked vs unchecked, <code>final/finally/finalize</code></li>
+</ul>
+<h3>Portfel layihələri</h3>
+<ul>
+  <li>Kitabxana idarəetmə sistemi (Spring Boot + PostgreSQL)</li>
+  <li>Onlayn mağaza backend-i (səbət, sifariş, ödəniş simulyasiyası)</li>
+  <li>Task manager API + JWT + Docker</li>
+  <li>Telegram bot (Java)</li>
+</ul>
+<h3>Faydalı mənbələr</h3>
+<ul>
+  <li>dev.java — Oracle-ın rəsmi öyrənmə saytı</li>
+  <li>Kitab: <i>Head First Java</i> (başlanğıc), <i>Effective Java</i> — Joshua Bloch (orta/yüksək)</li>
+  <li>baeldung.com — Spring və Java mövzuları</li>
+  <li>Spring rəsmi “Guides” bölməsi</li>
+</ul>
+<div class="tasks">
+  <label class="task" data-id="s19t1"><input type="checkbox"><span>LeetCode-da 50 Easy məsələ həll et</span></label>
+  <label class="task" data-id="s19t2"><input type="checkbox"><span>5 design pattern-i özün kodla</span></label>
+  <label class="task" data-id="s19t3"><input type="checkbox"><span>2 portfel layihəsini README ilə GitHub-a qoy</span></label>
+  <label class="task" data-id="s19t4"><input type="checkbox"><span>CV hazırla və Junior Java Developer vakansiyalarına müraciət et 🎯</span></label>
+</div>
+</div>
+</details>
+
+<div class="tip" style="margin:24px 0">📅 <b>Tövsiyə olunan temp:</b> gündə 1.5–2 saat. Mərhələ 0–8 ≈ 6–8 həftə, 9–14 ≈ 6 həftə, 15–19 ≈ 8–10 həftə. Hər gün <b>kod yaz</b> — sadəcə oxumaq kifayət deyil.</div>
+</div>
+
+<script>
+(function(){
+  var KEY = "java-roadmap-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var tasks  = Array.prototype.slice.call(document.querySelectorAll(".task"));
+
+  function update(){
+    var d = stages.filter(function(s){ return s.classList.contains("done"); }).length;
+    var td = tasks.filter(function(t){ return t.classList.contains("done"); }).length;
+    document.getElementById("bar").style.width = (d / stages.length * 100) + "%";
+    document.getElementById("stat").textContent = d + " / " + stages.length + " mərhələ";
+    document.getElementById("stat2").textContent = td + " / " + tasks.length + " tapşırıq";
+  }
+
+  stages.forEach(function(s){
+    var id = s.dataset.id, cb = s.querySelector(".stage-cb");
+    cb.addEventListener("click", function(e){ e.stopPropagation(); });
+    if (state[id]) { cb.checked = true; s.classList.add("done"); }
+    cb.addEventListener("change", function(){
+      s.classList.toggle("done", cb.checked);
+      state[id] = cb.checked; save(); update();
+      if (cb.checked) {
+        s.open = false;
+        var next = s.nextElementSibling;
+        while (next && !next.classList.contains("stage")) next = next.nextElementSibling;
+        if (next && !next.classList.contains("done")) { next.open = true; next.scrollIntoView({behavior:"smooth", block:"start"}); }
+      }
+    });
+  });
+
+  tasks.forEach(function(t){
+    var id = t.dataset.id, cb = t.querySelector("input");
+    if (state[id]) { cb.checked = true; t.classList.add("done"); }
+    cb.addEventListener("change", function(){
+      t.classList.toggle("done", cb.checked);
+      state[id] = cb.checked; save(); update();
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!confirm("Bütün gedişatı sıfırlamaq istəyirsən?")) return;
+    state = {}; save();
+    stages.concat(tasks).forEach(function(el){ el.classList.remove("done"); el.querySelector("input").checked = false; });
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
