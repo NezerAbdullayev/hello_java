@@ -15,7 +15,8 @@ public class Main {
 //            System.out.println(name.toUpperCase() + " new");
 //
 //        });
-        List<Integer> ages = List.of(23, 24, 21, 453, 234, 121, 1234, 12, 42, 1, 342, 1, 2, 4, 1, 40);
-        ;
+        List<String> ages = List.of("23", " 24", " 21", "453", "234", "121", "1", "234", "12", "42", "1", "342", "1", "2", " 4", "1", "40");
+        List<Integer> test = ages.stream().map(Integer::parseInt).toList();
+        
     }
 }
